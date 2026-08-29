@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI SEO Article Generator</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --dark: #0f172a;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--dark); padding: 40px 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .header h1 { font-size: 2.5rem; color: var(--dark); }
+    .header span { color: var(--primary); }
+    
+    .generator-card {
+      background: #fff; padding: 30px; border-radius: 16px; 
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin-bottom: 30px;
+    }
+    
+    /* Dynamic Trending Section */
+    .trending-box { margin-bottom: 25px; padding: 15px; background: #f0fdf4; border: 1px dashed #22c55e; border-radius: 8px; }
+    .trending-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .trending-header strong { color: #166534; font-size: 1rem; }
+    .btn-fetch-trends {
+      background: #22c55e; color: white; border: none; padding: 6px 12px;
+      border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-fetch-trends:hover { background: #16a34a; }
+    
+    #dynamicTrends { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-btn {
+      background: #fff; border: 1px solid #22c55e; color: #15803d; padding: 6px 12px; 
+      border-radius: 20px; font-size: 0.85rem; cursor: pointer;
+      transition: all 0.2s; font-weight: 600;
+    }
+    .tag-btn:hover { background: #22c55e; color: #fff; }
+
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; outline: none; }
+    input:focus { border-color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .btn-generate {
+      width: 100%; background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff; border: none; padding: 15px; font-size: 1.1rem; font-weight: 700;
+      border-radius: 8px; cursor: pointer; transition: transform 0.2s;
+    }
+    .btn-generate:hover { transform: translateY(-2px); }
+    .btn-generate:disabled { background: #94a3b8; cursor: not-allowed; }
+    
+    .output-section { background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: none; }
+    .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .btn-copy { background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .result-box { background: var(--bg); border: 1px solid var(--border); padding: 20px; border-radius: 8px; min-height: 300px; overflow-y: auto; line-height: 1.6; }
+    #loading { display: none; text-align: center; color: var(--primary); font-weight: 600; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>🤖 AI SEO <span>Writer</span></h1>
+      <p>Generate fully formatted, SEO-optimized insurance articles in seconds.</p>
+    </div>
+
+    <div class="generator-card">
+      <div class="form-group">
+        <label>Google Gemini API Key (Free)</label>
+        <input type="password" id="apiKey" placeholder="AIzaSy...">
+      </div>
+
+      <!-- DYNAMIC Trending Topics Section -->
+      <div class="trending-box">
+        <div class="trending-header">
+          <strong>🔥 AI-Powered Trending Topics</strong>
+          <button class="btn-fetch-trends" onclick="fetchLiveTrends()">🔄 Fetch Live Trends</button>
+        </div>
+        <div id="dynamicTrends">
+          <span style="color: #64748b; font-size: 0.9rem;">Enter API Key and click "Fetch Live Trends" to get fresh ideas!</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Topic / Title Idea</label>
+        <input type="text" id="topic" placeholder="e.g., F1 Student Visa Insurance Rules">
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Primary Keyword</label>
+          <input type="text" id="keyword" placeholder="e.g., f1 student health insurance">
+        </div>
+        <div class="form-group">
+          <label>LSI / Secondary Keywords (Comma separated)</label>
+          <input type="text" id="lsiKeywords" placeholder="e.g., university waiver, pre-existing cover">
+        </div>
+      </div>
+
+      <button class="btn-generate" id="generateBtn" onclick="generateArticle()">✨ Generate SEO Article</button>
+      <div id="loading">⏳ AI is writing your article... Please wait (~15 seconds).</div>
+    </div>
+
+    <div class="output-section" id="outputSection">
+      <div class="output-header">
+        <h2>Generated Article</h2>
+        <button class="btn-copy" onclick="copyHTML()">📋 Copy HTML for CMS</button>
+      </div>
+      <div class="result-box" id="resultHtml"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Auto-fill form fields
+    window.fillData = function(topic, primary, lsi) {
+      document.getElementById('topic').value = topic;
+      document.getElementById('keyword').value = primary;
+      document.getElementById('lsiKeywords').value = lsi;
+    };
+
+    // 2. Fetch Dynamic Trends using Gemini
+    async function fetchLiveTrends() {
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const container = document.getElementById("dynamicTrends");
+
+      if (!apiKey) {
+        alert("Please enter your API Key first to fetch live trends.");
+        return;
+      }
+
+      container.innerHTML = "⏳ AI is analyzing the market for fresh topics...";
+
+      const prompt = `Act as an expert SEO strategist for a Travel Insurance website targeting Indian travelers. 
+      Analyze current trends and generate 5 highly searchable travel insurance blog topics.
+      
+      You MUST respond ONLY with a raw, valid JSON array. Do not include markdown blocks like \`\`\`json.
+      
+      Format exactly like this:
+      [
+        {"emoji": "🌍", "shortLabel": "Global Travel", "topic": "Full SEO Title here", "primary": "main keyword", "lsi": "lsi1, lsi2, lsi3"}
+      ]`;
+
+      try {
+        const exactModelName = "gemini-3.6-flash";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${exactModelName}:generateContent?key=${apiKey}`;
+
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+
+        const data = await response.json();
+        if (data.error) throw new Error(data.error.message);
+
+        let aiText = data.candidates[0].content.parts[0].text;
+        aiText = aiText.replace(/```json/g, '').replace(/```/g, '').trim();
+        
+        const trends = JSON.parse(aiText);
+        
+        container.innerHTML = ""; // Clear loader
+        
+        trends.forEach(trend => {
+          const btn = document.createElement("button");
+          btn.className = "tag-btn";
+          btn.innerHTML = `${trend.emoji} ${trend.shortLabel}`;
+          // Use stringify to safely pass strings with quotes to the onClick function
+          btn.onclick = () => fillData(trend.topic, trend.primary, trend.lsi);
+          container.appendChild(btn);
+        });
+
+      } catch (error) {
+        container.innerHTML = `<span style="color: red;">Failed to fetch trends. Ensure API key is correct.</span>`;
+        console.error(error);
+      }
+    }
+
+    // 3. Generate Article
+    async function generateArticle() {
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const topic = document.getElementById("topic").value.trim();
+      const keyword = document.getElementById("keyword").value.trim();
+      const lsi = document.getElementById("lsiKeywords").value.trim();
+      const btn = document.getElementById("generateBtn");
+      const loading = document.getElementById("loading");
+      const outputSection = document.getElementById("outputSection");
+      const resultHtml = document.getElementById("resultHtml");
+
+      if (!apiKey || !topic) {
+        alert("Please enter API Key and Topic.");
+        return;
+      }
+
+      btn.disabled = true;
+      loading.style.display = "block";
+      outputSection.style.display = "none";
+
+      try {
+        const exactModelName = "gemini-3.6-flash"; 
+        
+        let prompt = `Act as an expert SEO Content Writer for a Travel Insurance website. 
+        Write a highly detailed, professional blog article about "${topic}".
+        The primary target keyword is "${keyword}". `;
+        
+        if (lsi) { prompt += `\nMake sure to naturally include these secondary/LSI keywords: ${lsi}. `; }
+        
+        prompt += `
+        Output the response EXACTLY in this HTML structure (do not use markdown like \`\`\`html):
+        <b>SEO Title:</b> [Your catchy title]<br>
+        <b>Meta Description:</b> [150 char description]<br><br>
+        [Start Article Body]
+        Use <h2> and <h3> for headings.
+        Use <p> for paragraphs.
+        Use <ul> and <li> for lists.
+        Highlight important terms using <strong>.
+        Make the content engaging, informative, and formatted directly in HTML.`;
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${exactModelName}:generateContent?key=${apiKey}`;
+
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+
+        const data = await response.json();
+        if (data.error) throw new Error(data.error.message);
+
+        let aiText = data.candidates[0].content.parts[0].text;
+        aiText = aiText.replace(/```html/g, '').replace(/```/g, '');
+
+        resultHtml.innerHTML = aiText;
+        outputSection.style.display = "block";
+        
+      } catch (error) {
+        alert("Error: " + error.message);
+      } finally {
+        btn.disabled = false;
+        loading.style.display = "none";
+      }
+    }
+
+    function copyHTML() {
+      navigator.clipboard.writeText(document.getElementById("resultHtml").innerHTML);
+      alert("✅ HTML Copied! Paste this directly into the 'Article Body' in your Admin CMS.");
+    }
+  </script>
+</body>
+</html>

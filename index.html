@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare and choose the best travel insurance plans from India. Expert guides on Schengen visas, USA visitor cover, student insurance, and cashless medical claims.">
+  <meta name="keywords" content="travel insurance india, schengen travel insurance, international travel insurance, student travel cover">
+  <title>SafeVoyage India | Comprehensive Travel Insurance Guides & Comparisons</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Dynamic Schema Injection Container for SEO -->
+  <script id="schema-container" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SafeVoyage India",
+    "url": "https://example.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://example.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="logo">
+        <a href="index.html">🛡️ SafeVoyage <span>India</span></a>
+      </div>
+     <nav class="nav-links">
+  <a href="#blog-section" class="active">Insurance Guides</a>
+  <a href="#quote-calculator">Quick Calculator</a>
+</nav>
+    </div>
+  </header>
+
+ <!-- Modern Fintech Hero Section (Split Layout) -->
+  <section class="hero-section-premium">
+    <div class="container hero-grid">
+      
+      <!-- Left Side: Trust Text & Search -->
+      <div class="hero-text-content">
+        <div class="hero-badge-modern">
+          <span class="pulse-dot"></span> 🇮🇳 India's #1 Travel Insurance Portal
+        </div>
+        <h1>Secure Your Journey.<br><span class="highlight-text">Travel With Confidence.</span></h1>
+        <p>Compare premium plans for Schengen visas, USA visitors, and students. Zero hidden fees, 100% cashless international claims.</p>
+        
+        <div class="search-box-modern">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search guides (e.g., Schengen, USA visitor)...">
+        </div>
+
+        <div class="trust-features">
+          <span>✔️ IRDAI Approved</span>
+          <span>✔️ Instant PDF Policy</span>
+          <span>✔️ Cashless Claims</span>
+        </div>
+      </div>
+
+      <!-- Right Side: Floating Quick Calculator -->
+      <div class="hero-calculator-card" id="quote-calculator">
+        <div class="calc-header-modern">
+          <h2>⚡ Premium Estimator</h2>
+          <p>Get a quick idea of your travel cover cost</p>
+        </div>
+        <div class="calc-form-modern">
+          <div class="form-group-modern">
+            <label for="destRegion">Destination</label>
+            <select id="destRegion">
+              <option value="asia">Asia (Excl. Japan)</option>
+              <option value="schengen" selected>Europe / Schengen (€30k min)</option>
+              <option value="usacanada">USA & Canada ($50k - $500k)</option>
+              <option value="worldwide">Worldwide</option>
+            </select>
+          </div>
+          <div class="form-row-modern">
+            <div class="form-group-modern">
+              <label for="tripDays">Duration (Days)</label>
+              <input type="number" id="tripDays" value="15" min="1" max="365">
+            </div>
+            <div class="form-group-modern">
+              <label for="travelerAge">Age</label>
+              <input type="number" id="travelerAge" value="28" min="1" max="99">
+            </div>
+          </div>
+          <button class="btn-calculate-premium" onclick="calculateQuickEstimate()">Calculate Estimate &rarr;</button>
+          <div id="calcResult" class="calc-result-modern">Estimated Range: <strong>₹850 – ₹1,450</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="container main-layout-premium">
+    
+    <div class="section-title-modern">
+       <!-- 🟢 AD SLOT 1: Homepage Top Banner -->
+    <div class="ad-container">
+      <!-- Test Ad (Remove when adding real AdSense) -->
+      <div class="test-ad-banner ad-leaderboard">
+        Google AdSense Placeholder (728x90)
+      </div>
+      
+      <!-- Real AdSense Code (Uncomment when approved) -->
+      <!-- 
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> 
+      -->
+    </div>
+      <h2>Explore Insurance Guides</h2>
+      <p>Read expert analysis before buying your policy.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs-modern" id="categoryFilter">
+      <button class="cat-btn active" data-cat="All">All</button>
+      <button class="cat-btn" data-cat="Schengen Visa">Schengen Visa</button>
+      <button class="cat-btn" data-cat="USA & Canada">USA & Canada</button>
+      <button class="cat-btn" data-cat="Student Travel">Student Travel</button>
+      <button class="cat-btn" data-cat="Senior Citizens">Senior Citizens</button>
+      <button class="cat-btn" data-cat="Claims & Tips">Claims & Tips</button>
+    </div>
+
+    <!-- Article Listing Grid -->
+    <section id="blog-section" class="article-grid-modern">
+      <!-- Injected via app.js -->
+    </section>
+  </main>
+
+  <!-- Single Article Full-Screen Modal View (SEO-Structured Reader) -->
+  <div id="articleModal" class="modal">
+    <div class="modal-content">
+      <button class="btn-close" onclick="closeArticleModal()">&times;</button>
+      <div id="modalArticleBody">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>SafeVoyage India</h3>
+        <p>Comprehensive travel insurance reviews, IRDAI compliance breakdowns, and international claim tips for Indian passport holders.</p>
+      </div>
+      <div>
+        <h4>Key Categories</h4>
+        <ul>
+          <li><a href="#">Schengen Approved Plans</a></li>
+          <li><a href="#">USA Visitor Cover for Parents</a></li>
+          <li><a href="#">University Health Insurance Waiver</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Admin & Operations</h4>
+        <p><a href="admin.html">Manage Blog & SEO Metadata &rarr;</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SafeVoyage India. For educational purposes. Check IRDAI-registered insurer policy wordings.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

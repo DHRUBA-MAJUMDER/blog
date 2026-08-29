@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS Admin Panel | Travel Insurance Blog & SEO Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+  <header class="admin-header">
+    <div class="container header-flex">
+      <div class="logo">
+        <a href="index.html">🛡️ SafeVoyage <span>CMS Studio</span></a>
+      </div>
+      <div>
+        <a href="index.html" class="btn-view-site">👁️ View Live Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    
+    <!-- Admin Dashboard Tabs -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchAdminTab('editor-tab')">📝 Blog Post & SEO Editor</button>
+      <button class="tab-btn" onclick="switchAdminTab('list-tab')">📚 All Articles & GSC Logs</button>
+    </div>
+
+    <!-- TAB 1: Editor -->
+    <section id="editor-tab" class="tab-content active">
+      <div class="editor-grid">
+        
+        <!-- Left: Form Inputs -->
+        <div class="editor-main">
+          <div class="panel-card">
+            <h2 id="formTitle">Create / Edit Travel Insurance Article</h2>
+            <input type="hidden" id="postId">
+
+            <div class="form-group">
+              <label for="postTitle">H1 Post Title (Max 60-70 chars)</label>
+              <input type="text" id="postTitle" placeholder="e.g., Schengen Visa Travel Insurance from India: 2026 Guide" oninput="autoPopulateSEO()">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="postSlug">URL Slug</label>
+                <input type="text" id="postSlug" placeholder="schengen-travel-insurance-india">
+              </div>
+              <div class="form-group flex-1">
+                <label for="postCategory">Category</label>
+                <select id="postCategory">
+                  <option value="Schengen Visa">Schengen Visa</option>
+                  <option value="USA & Canada">USA & Canada</option>
+                  <option value="Student Travel">Student Travel</option>
+                  <option value="Senior Citizens">Senior Citizens</option>
+                  <option value="Claims & Tips">Claims & Tips</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="primaryKeyword">Primary Target Keyword</label>
+                <input type="text" id="primaryKeyword" placeholder="schengen visa travel insurance india" oninput="updateSeoScore()">
+              </div>
+              <div class="form-group flex-1">
+                <label for="secondaryKeywords">Secondary / LSI Keywords (Comma separated)</label>
+                <input type="text" id="secondaryKeywords" placeholder="30000 euro cover, vfs approved insurance, medical repatriation">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="searchIntent">Search Intent</label>
+                <select id="searchIntent">
+                  <option value="Informational">Informational (e.g., How does it work?)</option>
+                  <option value="Commercial">Commercial (e.g., Best plans comparison)</option>
+                  <option value="Transactional">Transactional (e.g., Buy policy online)</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label for="imgUrl">Featured Image URL</label>
+                <input type="text" id="imgUrl" placeholder="https://images.unsplash.com/...">
+              </div>
+            </div>
+<!-- New Feature: Custom CTA Button Link -->
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="actionText">Button Text (e.g., Get Policy Now)</label>
+                <input type="text" id="actionText" placeholder="Buy Tata AIG Plan">
+              </div>
+              <div class="form-group flex-1">
+                <label for="actionLink">Insurance / Affiliate Link</label>
+                <input type="url" id="actionLink" placeholder="https://...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="imgAlt">Image Alt Text (Descriptive + Target Keyword)</label>
+              <input type="text" id="imgAlt" placeholder="Indian passport with Schengen travel insurance policy document on table">
+            </div>
+
+            <div class="form-group">
+              <label for="metaDesc">Meta Description (140 - 160 chars)</label>
+              <textarea id="metaDesc" rows="2" placeholder="Applying for a Europe trip? Get the complete list of Schengen-approved Indian insurers offering €30,000 mandatory medical cover." oninput="updateSeoScore()"></textarea>
+            </div>
+
+            <div class="form-group">
+  <label>Article Body (Rich Text Editor)</label>
+  
+  <!-- Professional Toolbar -->
+  <div class="editor-toolbar">
+    <button type="button" class="toolbar-btn" onclick="formatText('bold')" title="Bold"><b>B</b></button>
+    <button type="button" class="toolbar-btn" onclick="formatText('italic')" title="Italic"><i>I</i></button>
+    <button type="button" class="toolbar-btn" onclick="formatText('underline')" title="Underline"><u>U</u></button>
+    <button type="button" class="toolbar-btn" onclick="formatText('hiliteColor', '#fef08a')" title="Highlight Text">🖍️ Highlight</button>
+    <button type="button" class="toolbar-btn" onclick="formatText('formatBlock', 'H2')" title="Main Heading">H2</button>
+    <button type="button" class="toolbar-btn" onclick="formatText('formatBlock', 'H3')" title="Sub Heading">H3</button>
+    <button type="button" class="toolbar-btn" onclick="formatText('insertUnorderedList')" title="Bullet List">📋 Bullet List</button>
+    <button type="button" class="toolbar-btn" onclick="formatText('removeFormat')" title="Clear Formatting">🧹 Clear</button>
+  </div>
+  
+  <!-- Editable Div instead of textarea -->
+  <div id="postContent" class="rich-editor" contenteditable="true" oninput="updateSeoScore()"></div>
+</div>
+
+            <!-- Dynamic FAQ Builder for Schema -->
+            <div class="faq-builder-section">
+              <h3>❓ FAQ Section (Generates JSON-LD FAQPage Schema)</h3>
+              <div id="faqList"></div>
+              <button type="button" class="btn-secondary" onclick="addFaqRow()">+ Add FAQ Item</button>
+            </div>
+
+            <!-- GSC / Refresh Log -->
+            <div class="form-group gsc-notes-box">
+              <h3>🔄 Google Search Console (GSC) Content Refresh Log</h3>
+              <textarea id="gscNotes" rows="2" placeholder="e.g., Updated 18-Feb-2026: Added queries for 'schengen visa insurance cashless claim hospital list' found in GSC."></textarea>
+            </div>
+
+            <div class="btn-group">
+              <button class="btn-primary" onclick="saveBlogPost()">💾 Save & Publish Article</button>
+              <button class="btn-secondary" onclick="resetForm()">Clear / New</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Real-time SEO Preview & Score -->
+        <div class="editor-sidebar">
+          
+          <div class="panel-card seo-checklist">
+            <h3>⚡ Live SEO Audit</h3>
+            <div class="score-badge" id="seoScoreBadge">SEO Score: 0/100</div>
+            <ul id="seoChecklist">
+              <li id="checkTitle">❌ Title contains Primary Keyword</li>
+              <li id="checkMeta">❌ Meta description length (120-160 chars)</li>
+              <li id="checkSlug">❌ Slug is clean & keyword optimized</li>
+              <li id="checkAlt">❌ Image Alt text is descriptive</li>
+              <li id="checkContent">❌ Content length (&gt; 300 words)</li>
+              <li id="checkFaq">❌ At least 1 FAQ provided for Schema</li>
+            </ul>
+          </div>
+
+          <!-- Google SERP Preview Card -->
+          <div class="panel-card google-preview">
+            <h3>🔍 Google SERP Preview</h3>
+            <div class="serp-box">
+              <div class="serp-url" id="previewUrl">https://safevoyage.in/guides/your-slug</div>
+              <div class="serp-title" id="previewTitle">Your SEO Title Preview</div>
+              <div class="serp-desc" id="previewDesc">Your meta description snippet will appear here...</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: All Articles Management & GSC Actions -->
+    <section id="list-tab" class="tab-content">
+      <div class="panel-card">
+        <div class="header-flex">
+          <h2>Published Articles</h2>
+          <button class="btn-secondary" onclick="exportDataBackup()">📥 Export JSON Backup</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title / Slug</th>
+                <th>Category</th>
+                <th>Intent</th>
+                <th>Keywords</th>
+                <th>Last GSC Update</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="articlesTableBody">
+              <!-- Rendered via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
